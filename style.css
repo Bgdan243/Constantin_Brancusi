@@ -1,0 +1,425 @@
+body {
+    margin: 0;  
+    height: 5000px;
+    overflow-x: hidden;
+}
+
+p {
+    margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    display: flex;
+
+    background: rgba(120, 120, 120, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+
+    color: white;
+    font-family: 'Roboto';
+    font-size: 25px;
+}
+
+.header_left {
+    display: flex;
+    flex: 2;
+    padding-left: 5%;
+}
+
+.header_left p {
+    margin: 15px;
+    cursor: default;
+}
+
+.header_right {
+    display: flex;
+    flex: 1;
+}
+
+.header_elements {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.header_elements li {
+    margin: 15px;
+    cursor: pointer;
+    transition: opacity 0.2s,
+        transform 0.2s;
+}
+
+.header_elements li:hover {
+    opacity: 0.75;
+    transform: translateY(-1px);
+}
+
+/*___________________________________________________________________________________________________________________*/
+
+.wrapper {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+}
+
+.intro_background {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.text_wrapper {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-family: 'Roboto';
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.text_wrapper > :nth-child(1) {
+    font-size: 60px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    animation: fadeInDown 1.5s ease-in-out;
+}
+
+.text_wrapper > :nth-child(2) {
+    font-size: 36px;
+    animation: fadeInDown 1.5s ease-in-out;
+}
+
+.glass_box {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    margin-top: 30px;
+    color: white;
+    width: 70%;
+    animation: fadeInDown 1.5s ease-in-out;
+}
+
+.glass_box p {
+    font-size: 20px;
+    text-align: center;
+}
+
+.glass_box a {
+    color: white;
+    font-size: 18px;
+    text-align: center;
+}
+
+/*____________________________________________________________________________________________________________________________________________*/
+
+.sala2 {
+    position: relative;
+    background-image: url('images/coloana_infinitului_background.png');
+    background-size: cover;
+    padding-left: 3%;
+    padding-right: 3%;
+    isolation: isolate;
+}
+
+.sala2::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.prezentare, .prezentare_right {
+    position: relative;
+    width: 55%;
+    border-radius: 50px;
+    overflow: hidden;
+    margin-right: 2%;
+}
+
+.prezentare_imagine{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.prezentare_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 3;
+}
+
+.prezentare_wrapper {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px;
+    box-sizing: border-box;
+
+    color: white;
+    font-family: 'Open Sans';
+    font-size: 21px;
+}
+
+.prezentare_icon {
+    height: 120px;
+    margin-bottom: 25px;
+}
+
+.presentation_title {
+    font-size: 40px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.presentation_description{
+    overflow-wrap: break-word;
+    width: 90%;
+    text-align: center;
+}
+
+.row {
+    display: flex;
+    width: 100%;
+    height: 500px;
+    padding-top: 5%;
+}
+
+@keyframes appear_right {
+    from {
+        opacity: 0.5;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes appear_left {
+    from {
+        opacity: 0.5;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.prezentare, .left_object {
+    animation: appear_left linear;
+    animation-timeline: view();
+    animation-range: entry 0 cover 40%;
+}
+
+.object, .prezentare_right {
+    animation: appear_right linear;
+    animation-timeline: view();
+    animation-range: entry 0 cover 40%;
+}
+
+.right_side, .left_side {
+    flex: 1;
+}
+
+.object, .left_object {
+    height: 100%;
+    width: 100%;
+    border-radius: 50px;
+
+    position: relative;
+}
+
+/* .object::before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: inherit;
+} */
+
+.object img, .left_object img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/*_________________________________________________________________________________________________________________*/
+
+.sala3 {
+    position: relative;
+    background-image: url('images/letter_writing_background.jpg');
+    background-size: cover;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    padding-top: 5%;
+    padding-bottom: 5%;
+}
+
+.sala3::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.img_wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100%;
+    position: relative;
+}
+
+.text_box {
+    height: 100%;
+    width: 80vw;
+    display: block;
+}
+
+.letter_text {
+    position: absolute;
+    top: 18%;
+    left: 15%;
+    right: 15%;
+    bottom: 20%;
+    font-family: 'Dancing Script';
+    font-size: clamp(20px, 2vw, 32px);
+    line-height: 35px;
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 34px,
+        #000000 34px,
+        #000000 34.8px
+    );
+    /* background-color: red; */
+}
+
+.typewriter_button {
+    position: absolute;
+    bottom: 110px;
+    background-color: rgb(190, 155, 108);
+    border: none;
+    color: white;
+    /* font-family: ; */
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 24px;
+    padding-right: 24px;
+    transition: box-shadow 0.15s;
+    vertical-align: top;
+}
+
+.typewriter_button:hover {
+    background-color: rgb(168, 137, 95);
+}
+
+.typewriter_button:active {
+    background-color: rgb(131, 106, 73);
+}
+
+@keyframes writing_wiggle {
+    0%   { transform: rotate(35deg); }
+    25%  { transform: rotate(50deg); }
+    50%  { transform: rotate(35deg); }
+    75%  { transform: rotate(50deg); }
+    100% { transform: rotate(35deg); }
+}
+
+.pen_cursor {
+    position: absolute;
+    height: 250px;
+    pointer-events: none;
+    transform: rotate(15deg);
+    bottom: 10%;
+    right: 11%;
+}
+
+.pen_cursor.writing {
+    height: 150px;
+    animation: writing_wiggle 0.3s infinite;
+}
+
+.letter_date, .letter_greeting, .letter_main_intro, .letter_main_body, .letter_main_conclusion, .letter_closing, .letter_name {
+    display: block;
+}
+
+.letter_date, .letter_closing, .letter_name {
+    text-align: right;
+}
+
+.letter_main_intro, .letter_main_body, .letter_main_conclusion{
+    text-align: left;
+    text-indent: 2em;
+}
+
+.letter_greeting {
+    text-align: center;
+}
